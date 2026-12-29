@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'IBM Plex Mono', Consolas, Menlo, monospace">
+  <title>Schematic: online adaptation of a pretrained latent world model</title>
+  <defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#4fa8d8" stroke-opacity=".08"/></pattern><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker></defs>
+  <rect width="960" height="540" fill="#0f2740"/><rect width="960" height="540" fill="url(#grid)"/>
+  <g fill="#0b1e33" stroke="#8fd4f5" stroke-width="4">
+    <circle cx="130" cy="190" r="62"/><rect x="315" y="125" width="330" height="130"/><circle cx="830" cy="190" r="62"/>
+  </g>
+  <g fill="none" stroke="#ff8a3d" stroke-width="4">
+    <path d="M192 190H311" marker-end="url(#a)"/><path d="M645 190H764" marker-end="url(#a)"/>
+    <path d="M830 252V385H480V259" marker-end="url(#a)" stroke-dasharray="12 9"/>
+  </g>
+  <g text-anchor="middle" font-size="30" fill="#eaf2f8">
+    <text x="130" y="200">z(t)</text><text x="480" y="182">WORLD MODEL</text><text x="480" y="220" font-size="22" fill="#7f9db3">PRETRAINED</text><text x="830" y="200" font-size="28">z(t+1)</text>
+    <text x="655" y="430" font-size="26" fill="#ff8a3d">ONLINE UPDATE</text>
+  </g>
+  <text x="40" y="516" font-size="22" letter-spacing="3" fill="#7f9db3">LATENT WORLD MODEL · SCHEMATIC</text>
+</svg>

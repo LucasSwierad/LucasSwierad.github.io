@@ -2,999 +2,399 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lucas Swierad — Robotics &amp; Software Engineer</title>
-<meta name="description" content="Lucas Swierad — Computer Science + Robotics at the University of Michigan. Robot perception, SLAM, underwater autonomy, and cloud infrastructure.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucas Swierad</title>
+<meta name="description" content="Lucas Swierad studies robotics and computer science at the University of Michigan and works on navigation for underwater robots that can't use GPS.">
 <link rel="canonical" href="https://lucasswierad.github.io/">
-<meta name="theme-color" content="#0b1e33">
-
+<meta name="theme-color" content="#cfe7f2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lucas Swierad">
-<meta property="og:title" content="Lucas Swierad — Robotics &amp; Software Engineer">
-<meta property="og:description" content="Computer Science + Robotics at the University of Michigan. Robot perception, SLAM, underwater autonomy, and cloud infrastructure.">
+<meta property="og:title" content="Lucas Swierad, robotics and software">
+<meta property="og:description" content="Lucas Swierad studies robotics and computer science at the University of Michigan and works on navigation for underwater robots that can't use GPS.">
 <meta property="og:url" content="https://lucasswierad.github.io/">
 <meta property="og:image" content="https://lucasswierad.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Lucas Swierad — Robotics &amp; Software Engineer, University of Michigan">
+<meta property="og:image:alt" content="Lucas Swierad: a nautical chart with a plotted course running from Rhode Island toward open water">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lucas Swierad — Robotics &amp; Software Engineer">
-<meta name="twitter:description" content="Computer Science + Robotics at the University of Michigan. Robot perception, SLAM, underwater autonomy, and cloud infrastructure.">
-<meta name="twitter:image" content="https://lucasswierad.github.io/assets/og.png">
-
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
-
-<script>
-  // Sections are visible by default. Only hide them for the scroll-reveal when
-  // JS is running, IntersectionObserver exists, and the user allows motion.
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.documentElement.classList.add('js');
-  }
-</script>
-
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg: #0b1e33;
-    --bg-panel: #0f2740;
-    --bg-panel-2: #122c49;
-    --line: #2c5a7d;
-    --line-soft: rgba(79,168,216,0.18);
-    --cyan: #4fa8d8;
-    --cyan-bright: #8fd4f5;
-    --accent: #ff8a3d;
-    --text: #eaf2f8;
-    --text-muted: #7f9db3;   /* 5.9:1 on --bg, 5.3:1 on --bg-panel */
-    --text-dim: #5f8fb3;     /* 4.9:1 on --bg — smallest allowed for text */
-    --font-display: 'Space Grotesk', sans-serif;
-    --font-body: 'IBM Plex Sans', sans-serif;
-    --font-mono: 'IBM Plex Mono', monospace;
-  }
-
-  *{ box-sizing: border-box; margin:0; padding:0; }
-  html{ scroll-behavior: smooth; }
-
-  body{
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-body);
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-
-  body::before{
-    content:"";
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(79,168,216,0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(79,168,216,0.05) 1px, transparent 1px);
-    background-size: 32px 32px;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  a{ color: inherit; text-decoration: none; }
-  ::selection{ background: var(--accent); color: var(--bg); }
-  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
-
-  .sr-only{
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-  }
-  .skip-link{
-    position: absolute; left: 16px; top: -60px; z-index: 100;
-    background: var(--accent); color: #1a1206;
-    font-family: var(--font-mono); font-size: 0.8rem;
-    padding: 10px 14px;
-  }
-  .skip-link:focus{ top: 12px; }
-
-  .eyebrow{
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--cyan);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .eyebrow::before{ content:""; flex: none; width: 22px; height: 1px; background: var(--cyan); }
-
-  h1, h2, h3{ font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em; }
-
-  /* ---------- Top bar ---------- */
-  #topbar{
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 28px;
-    background: rgba(11,30,51,0.85);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line-soft);
-  }
-  #topbar .logo{ font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.05em; color: var(--cyan-bright); }
-  #topbar .logo span{ color: var(--accent); }
-  #topbar nav{ display: none; gap: 26px; }
-  #topbar nav a{
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    transition: color 0.2s ease;
-  }
-  #topbar nav a:hover{ color: var(--cyan-bright); }
-
-  .menu-btn{
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    color: var(--cyan-bright);
-    background: none;
-    border: 1px solid var(--line);
-    padding: 8px 12px;
-    cursor: pointer;
-  }
-
-  @media (min-width: 900px){
-    #topbar nav{ display: flex; }
-    .menu-btn{ display: none; }
-  }
-
-  #mobile-menu{
-    position: fixed;
-    top: 60px; right: 20px;
-    z-index: 60;
-    background: var(--bg-panel);
-    border: 1px solid var(--line);
-    display: none;
-    flex-direction: column;
-    min-width: 180px;
-  }
-  #mobile-menu.open{ display: flex; }
-  #mobile-menu a{
-    padding: 14px 18px;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    border-bottom: 1px solid var(--line-soft);
-    color: var(--text-muted);
-  }
-  #mobile-menu a:last-child{ border-bottom: none; }
-  #mobile-menu a:hover{ color: var(--cyan-bright); }
-
-  /* ---------- Kinematic chain rail (signature element / desktop nav) ---------- */
-  #chain-rail{
-    position: fixed;
-    top: 0; bottom: 0; left: 40px;
-    width: 40px;
-    z-index: 40;
-    display: none;
-    align-items: center;
-  }
-  @media (min-width: 1150px){ #chain-rail{ display: flex; } }
-  #chain-rail svg{ width: 40px; height: 78vh; overflow: visible; }
-
-  .chain-spine{ stroke: var(--line); stroke-width: 2; fill: none; }
-  .chain-spine-fill{
-    stroke: var(--cyan);
-    stroke-width: 2;
-    fill: none;
-    stroke-dasharray: 2000;
-    stroke-dashoffset: 2000;
-    transition: stroke-dashoffset 0.15s linear;
-  }
-
-  .joint{ cursor: pointer; }
-  .joint:focus{ outline: none; }
-  .joint circle.outer{
-    fill: var(--bg);
-    stroke: var(--line);
-    stroke-width: 2;
-    transition: stroke 0.25s ease, r 0.25s ease;
-  }
-  .joint circle.inner{ fill: var(--line); transition: fill 0.25s ease; }
-  .joint.active circle.outer{ stroke: var(--accent); r: 9; }
-  .joint.active circle.inner{ fill: var(--accent); }
-  .joint:hover circle.outer, .joint:focus-visible circle.outer{ stroke: var(--cyan-bright); }
-  .joint:focus-visible circle.outer{ stroke-width: 3; }
-
-  .joint-label{
-    font-family: var(--font-mono);
-    font-size: 9px;
-    fill: var(--text-muted);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-  }
-  .joint:hover .joint-label, .joint:focus-visible .joint-label, .joint.active .joint-label{ opacity: 1; fill: var(--cyan-bright); }
-
-  /* ---------- Layout ---------- */
-  main{ position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 0 28px; }
-  @media (min-width: 1150px){ main{ margin-left: 130px; max-width: 900px; } }
-
-  section{
-    padding: 140px 0 60px;
-    border-bottom: 1px dashed var(--line-soft);
-  }
-  section:first-of-type{ padding-top: 160px; }
-  section:last-of-type{ border-bottom: none; }
-
-  /* Scroll reveal — only applied when the <head> script added .js.
-     The hidden state is the :not(.in-view) rule, so no later rule has to
-     out-rank it (:not(#hero) carries ID specificity). */
-  .js section{ transition: opacity 0.6s ease, transform 0.6s ease; }
-  .js section:not(.in-view):not(#hero){ opacity: 0; transform: translateY(18px); }
-
-  @media (prefers-reduced-motion: reduce){
-    html{ scroll-behavior: auto; }
-  }
-  @media print{
-    .js section:not(.in-view):not(#hero){ opacity: 1; transform: none; }
-  }
-
-  .section-head{ margin-bottom: 40px; }
-  .section-head h2{ font-size: clamp(1.6rem, 3vw, 2.2rem); margin-top: 10px; }
-
-  /* ---------- Hero ---------- */
-  #hero{ padding-top: 180px; }
-  .hero-grid{ display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
-  @media (min-width: 800px){ .hero-grid{ grid-template-columns: 1.3fr 0.9fr; } }
-
-  #hero h1{ font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; margin: 16px 0 18px; }
-  #hero h1 .accent{ color: var(--accent); }
-
-  .hero-sub{ color: var(--text-muted); font-size: 1.05rem; max-width: 46ch; margin-bottom: 30px; }
-
-  .telemetry{
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--cyan);
-    letter-spacing: 0.04em;
-    border: 1px solid var(--line);
-    background: rgba(79,168,216,0.05);
-    padding: 10px 14px;
-    display: inline-flex;
-    gap: 18px;
-    flex-wrap: wrap;
-    margin-bottom: 34px;
-  }
-  .telemetry span b{ color: var(--cyan-bright); font-weight: 500; }
-  .telemetry .cursor{
-    display: inline-block;
-    width: 6px; height: 12px;
-    background: var(--accent);
-    animation: blink 1.1s steps(1) infinite;
-    vertical-align: middle;
-  }
-  @media (prefers-reduced-motion: reduce){ .telemetry .cursor{ animation: none; } }
-  @keyframes blink{ 50%{ opacity: 0; } }
-
-  .btn-row{ display: flex; gap: 14px; flex-wrap: wrap; }
-  .btn{
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 13px 22px;
-    border: 1px solid var(--line);
-    background: transparent;
-    color: var(--text);
-    cursor: pointer;
-    transition: all 0.2s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .btn:hover{ border-color: var(--cyan-bright); color: var(--cyan-bright); }
-  .btn.primary{ background: var(--accent); border-color: var(--accent); color: #1a1206; }
-  .btn.primary:hover{ background: #ffa565; border-color: #ffa565; color: #1a1206; }
-
-  .socials{ display: flex; gap: 16px; margin-top: 26px; }
-  .socials a{ font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); border-bottom: 1px solid transparent; }
-  .socials a:hover{ color: var(--cyan-bright); border-color: var(--cyan-bright); }
-
-  /* ---------- Blueprint image frames ---------- */
-  .frame{
-    position: relative;
-    border: 1px dashed var(--line);
-    background: repeating-linear-gradient(45deg, rgba(79,168,216,0.04), rgba(79,168,216,0.04) 8px, transparent 8px, transparent 16px);
-    padding: 8px;
-  }
-  .frame .corner{ position: absolute; width: 14px; height: 14px; border: 1px solid var(--cyan); }
-  .frame .corner.tl{ top: -1px; left: -1px; border-right: none; border-bottom: none; }
-  .frame .corner.tr{ top: -1px; right: -1px; border-left: none; border-bottom: none; }
-  .frame .corner.bl{ bottom: -1px; left: -1px; border-right: none; border-top: none; }
-  .frame .corner.br{ bottom: -1px; right: -1px; border-left: none; border-top: none; }
-  .frame img{ display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
-
-  .hero-frame{ max-width: 320px; width: 100%; justify-self: center; padding: 10px; }
-  .hero-frame img{ aspect-ratio: 640 / 876; }
-
-  /* ---------- About ---------- */
-  .about-grid{ display: grid; grid-template-columns: 1fr; gap: 26px; }
-  @media (min-width: 700px){ .about-grid{ grid-template-columns: 1fr 1fr; } }
-  .spec-card{ border: 1px solid var(--line-soft); background: var(--bg-panel); padding: 24px; }
-  .spec-card h3{ font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); margin-bottom: 14px; }
-  .spec-card ul{ list-style: none; }
-  .spec-card li{ color: var(--text-muted); font-size: 0.92rem; padding: 6px 0; border-bottom: 1px dashed var(--line-soft); }
-  .spec-card li:last-child{ border-bottom: none; }
-  .about-lede{ grid-column: 1 / -1; font-size: 1.1rem; color: var(--text); max-width: 68ch; margin-bottom: 26px; }
-
-  .coursework{ grid-column: 1 / -1; }
-  .course-list{ display: grid; grid-template-columns: 1fr; column-gap: 28px; }
-  @media (min-width: 560px){ .course-list{ grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 860px){ .course-list{ grid-template-columns: 1fr 1fr 1fr; } }
-  .course-list li:last-child{ border-bottom: 1px dashed var(--line-soft); }
-  .course-list .code{ font-family: var(--font-mono); font-size: 0.75rem; color: var(--cyan-bright); margin-right: 8px; white-space: nowrap; }
-
-  /* ---------- Work Experience ---------- */
-  .job{ display: grid; grid-template-columns: 130px 1fr; gap: 24px; padding: 26px 0; border-bottom: 1px dashed var(--line-soft); }
-  .job:first-child{ padding-top: 0; }
-  .job:last-child{ border-bottom: none; }
-  .job-date{ font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.04em; padding-top: 4px; }
-  .job h3{ font-size: 1.15rem; margin-bottom: 4px; }
-  .job .job-org{ font-family: var(--font-mono); font-size: 0.8rem; color: var(--cyan); margin-bottom: 12px; display: block; }
-  .job ul{ list-style: none; }
-  .job li{ position: relative; padding-left: 18px; color: var(--text-muted); font-size: 0.94rem; margin-bottom: 8px; }
-  .job li::before{ content:""; position: absolute; left: 0; top: 8px; width: 8px; height: 1px; background: var(--cyan); }
-
-  @media (max-width: 560px){ .job{ grid-template-columns: 1fr; gap: 8px; } }
-
-  /* ---------- Projects ---------- */
-  .project{ display: grid; grid-template-columns: 1fr; gap: 22px; padding: 36px 0; border-bottom: 1px dashed var(--line-soft); }
-  .project:last-child{ border-bottom: none; }
-  @media (min-width: 760px){ .project{ grid-template-columns: 280px 1fr; align-items: start; } }
-  .project-body .eyebrow, .project p.eyebrow{ margin-bottom: 10px; font-size: 0.72rem; color: var(--cyan); }
-  .project h3{ font-size: 1.3rem; margin-bottom: 10px; transition: color 0.2s ease; }
-  .project p{ color: var(--text-muted); font-size: 0.95rem; margin-bottom: 14px; }
-  .project code{ font-family: var(--font-mono); font-size: 0.88em; color: var(--cyan-bright); }
-  .link-note{
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--accent);
-    letter-spacing: 0.02em;
-    margin-top: -6px;
-  }
-  .project p.link-note{ color: var(--accent); font-size: 0.72rem; }
-
-  .links{ list-style: none; display: flex; flex-wrap: wrap; gap: 10px 22px; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
-  .links a{ color: var(--cyan-bright); border-bottom: 1px solid var(--line); padding-bottom: 2px; transition: border-color 0.2s ease, color 0.2s ease; }
-  .links a:hover{ color: var(--text); border-color: var(--cyan-bright); }
-  .links .plain{ color: var(--text-muted); text-transform: none; letter-spacing: 0.02em; }
-
-  /* Whole card clickable only when it has exactly one link (.project--linked) */
-  .project--linked{ position: relative; }
-  .project--linked .stretched::after{ content: ""; position: absolute; inset: 0; z-index: 1; }
-  .project--linked .frame{ transition: border-color 0.2s ease; }
-  .project--linked:hover h3, .project--linked:focus-within h3{ color: var(--cyan-bright); }
-  .project--linked:hover .frame, .project--linked:focus-within .frame{ border-color: var(--cyan); }
-
-  /* Video thumbnail → dialog */
-  .play{ display: block; position: relative; }
-  .play-badge{
-    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-    font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em;
-    background: rgba(11,30,51,0.85); color: var(--cyan-bright);
-    border: 1px solid var(--cyan); padding: 8px 12px; white-space: nowrap;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-  .play:hover .play-badge, .play:focus-visible .play-badge{ background: var(--accent); border-color: var(--accent); color: #1a1206; }
-
-  .video-dialog{
-    margin: auto; padding: 12px;
-    border: 1px solid var(--line); background: var(--bg-panel); color: var(--text);
-    max-width: 94vw; max-height: 94vh;
-  }
-  .video-dialog::backdrop{ background: rgba(5,14,26,0.86); }
-  .video-dialog video{ display: block; height: min(80vh, 1280px); width: auto; max-width: 88vw; aspect-ratio: 9 / 16; background: #000; }
-  .video-dialog form{ display: flex; justify-content: flex-end; margin-top: 10px; }
-
-  /* ---------- Skills ---------- */
-  .skills-cols{ display: grid; grid-template-columns: 1fr; gap: 34px; }
-  @media (min-width: 700px){
-    .skills-cols{ grid-template-columns: 1fr 1fr; }
-    .skills-cols > div:last-child:nth-child(odd){ grid-column: 1 / -1; }
-  }
-  .skills-cols h3{ font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); margin-bottom: 16px; }
-  .tag-list{ list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
-  .tag{ font-family: var(--font-mono); font-size: 0.75rem; padding: 7px 12px; border: 1px solid var(--line); color: var(--text-muted); transition: all 0.2s ease; }
-  .tag:hover{ border-color: var(--cyan-bright); color: var(--cyan-bright); }
-
-  /* ---------- Contact ---------- */
-  #contact{ padding-bottom: 140px; }
-  .contact-box{ border: 1px solid var(--line-soft); background: var(--bg-panel); padding: 40px; display: grid; gap: 20px; }
-  @media (min-width: 700px){ .contact-box{ grid-template-columns: 1fr auto; align-items: center; } }
-  .contact-box h3{ font-size: 1.4rem; margin-bottom: 8px; }
-  .contact-box p{ color: var(--text-muted); }
-  .contact-links{ display: flex; flex-direction: column; gap: 12px; }
-  .contact-links a{ font-family: var(--font-mono); font-size: 0.85rem; color: var(--cyan-bright); border-bottom: 1px solid var(--line); padding-bottom: 3px; width: fit-content; }
-  .contact-links a:hover{ border-color: var(--cyan-bright); }
-
-  footer{ position: relative; z-index: 1; text-align: center; padding: 30px 20px 40px; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-dim); letter-spacing: 0.05em; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header id="topbar">
-    <a class="logo" href="#hero" aria-label="Lucas Swierad — back to top">LUCAS<span>://</span>SWIERAD</a>
-    <nav aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#work-experience">Experience</a>
+<header class="top">
+  <div class="in">
+    <a class="name" href="#home">Lucas Swierad</a>
+    <button type="button" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Primary">
+      <a href="#story">Story</a>
+      <a href="#research">Research</a>
       <a href="#projects">Projects</a>
+      <a href="#work-experience">Experience</a>
       <a href="#skills">Skills</a>
-      <a href="#hobbies">Off Duty</a>
+      <a href="#next">What's next</a>
       <a href="#contact">Contact</a>
     </nav>
-    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobile-menu">MENU</button>
-  </header>
+  </div>
+</header>
 
-  <nav id="mobile-menu" aria-label="Mobile">
-    <a href="#about">About</a>
-    <a href="#work-experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
-    <a href="#hobbies">Off Duty</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<main id="main">
 
-  <!-- Kinematic chain rail: signature element + desktop section nav -->
-  <nav id="chain-rail" aria-label="Section progress">
-    <svg viewBox="0 0 40 780" preserveAspectRatio="xMidYMid meet">
-      <path class="chain-spine" d="M20,20 L20,760"></path>
-      <path class="chain-spine-fill" id="chainFill" d="M20,20 L20,760"></path>
+<section class="hero" id="home">
+  <div class="grid">
+    <div class="say">
+      <h1>Lucas Swierad</h1>
+      <p class="q">How far should a robot trust the information it's given?</p>
+      <p class="bio">I study robotics and computer science at the University of Michigan, and I work on navigation for teams of underwater robots that operate beneath ice, where there is no GPS to check against. This is the course that got me here, and where I'm heading.</p>
+      <div class="btns">
+        <a class="btn main" href="#story">Follow the course</a>
+        <a class="btn" href="./assets/resume-rob.pdf" target="_blank" rel="noopener">Robotics resume</a>
+        <a class="btn" href="./assets/resume-cs.pdf" target="_blank" rel="noopener">Software resume</a>
+      </div>
+    </div>
+    <div class="chart">
+      <svg viewBox="0 0 760 760" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Chart of Lucas's path: from Rhode Island, through an uncertain start at Michigan, to robotics, underwater research, and open water ahead">
+        <rect width="760" height="760" fill="#fff"/>
+        <path d="M0 330C90 300 150 380 235 372S330 460 420 470S520 560 610 575S700 660 760 668V760H0Z" fill="#e8f4f9"/>
+        <path d="M0 410C80 390 130 460 210 456S300 540 380 552S470 640 560 660S650 720 690 760H0Z" fill="#cfe7f2"/>
+        <g fill="none" stroke="#6fb0cf" stroke-width="1.5">
+          <path d="M0 330C90 300 150 380 235 372S330 460 420 470S520 560 610 575S700 660 760 668"/>
+          <path d="M0 410C80 390 130 460 210 456S300 540 380 552S470 640 560 660S650 720 690 760"/>
+          <path d="M0 210C120 170 190 260 300 246S420 330 520 330S650 430 760 440" stroke-dasharray="7 6"/>
+          <path d="M150 0C200 70 330 90 430 86S600 190 760 190" stroke-dasharray="7 6"/>
+        </g>
+        <path d="M0 520C40 505 62 540 105 532C140 526 128 575 168 580C205 584 190 628 232 640C275 652 262 700 300 716C318 724 316 744 322 760H0Z" fill="#f3dfa4" stroke="#7a6120" stroke-width="2"/>
+        <path d="M205 560C222 552 240 566 232 582S202 588 198 576S196 566 205 560Z" fill="#f3dfa4" stroke="#7a6120" stroke-width="2"/>
+        <g class="water" font-size="17">
+          <text x="60" y="290">14</text><text x="252" y="112">27</text><text x="250" y="190">31</text><text x="430" y="410">22</text><text x="600" y="520">19</text><text x="640" y="360">46</text><text x="470" y="620">8</text><text x="700" y="545">24</text><text x="50" y="455">6</text><text x="290" y="330">17</text><text x="390" y="690">4</text><text x="560" y="250">58</text><text x="330" y="50">63</text>
+        </g>
+        <g transform="translate(124 108)" fill="none" stroke="#b01e68" stroke-width="1.6">
+          <circle r="78"/><circle r="50"/><path d="M0-64V-78" transform="rotate(0)"/><path d="M0-70V-78" transform="rotate(10)"/><path d="M0-70V-78" transform="rotate(20)"/><path d="M0-64V-78" transform="rotate(30)"/><path d="M0-70V-78" transform="rotate(40)"/><path d="M0-70V-78" transform="rotate(50)"/><path d="M0-64V-78" transform="rotate(60)"/><path d="M0-70V-78" transform="rotate(70)"/><path d="M0-70V-78" transform="rotate(80)"/><path d="M0-64V-78" transform="rotate(90)"/><path d="M0-70V-78" transform="rotate(100)"/><path d="M0-70V-78" transform="rotate(110)"/><path d="M0-64V-78" transform="rotate(120)"/><path d="M0-70V-78" transform="rotate(130)"/><path d="M0-70V-78" transform="rotate(140)"/><path d="M0-64V-78" transform="rotate(150)"/><path d="M0-70V-78" transform="rotate(160)"/><path d="M0-70V-78" transform="rotate(170)"/><path d="M0-64V-78" transform="rotate(180)"/><path d="M0-70V-78" transform="rotate(190)"/><path d="M0-70V-78" transform="rotate(200)"/><path d="M0-64V-78" transform="rotate(210)"/><path d="M0-70V-78" transform="rotate(220)"/><path d="M0-70V-78" transform="rotate(230)"/><path d="M0-64V-78" transform="rotate(240)"/><path d="M0-70V-78" transform="rotate(250)"/><path d="M0-70V-78" transform="rotate(260)"/><path d="M0-64V-78" transform="rotate(270)"/><path d="M0-70V-78" transform="rotate(280)"/><path d="M0-70V-78" transform="rotate(290)"/><path d="M0-64V-78" transform="rotate(300)"/><path d="M0-70V-78" transform="rotate(310)"/><path d="M0-70V-78" transform="rotate(320)"/><path d="M0-64V-78" transform="rotate(330)"/><path d="M0-70V-78" transform="rotate(340)"/><path d="M0-70V-78" transform="rotate(350)"/>
+          <path d="M0-64L9 0L0 64L-9 0Z" fill="#fbe9f2"/><path d="M0-64L9 0H-9Z" fill="#b01e68"/>
+          <text y="-85" text-anchor="middle" font-size="18" font-weight="700" fill="#b01e68" stroke="none">N</text>
+        </g>
+        <path d="M172 640L318 520L418 548L500 392L578 292" fill="none" stroke="#b01e68" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M578 292L742 52" fill="none" stroke="#b01e68" stroke-width="4" stroke-dasharray="13 10"/>
+        <g fill="#fbe9f2" fill-opacity=".72" stroke="#b01e68" stroke-width="2">
+          <circle cx="172" cy="640" r="42"/><circle cx="318" cy="520" r="74"/><circle cx="418" cy="548" r="46"/><circle cx="500" cy="392" r="29"/><circle cx="578" cy="292" r="17"/>
+        </g>
+        <g fill="#b01e68"><circle cx="172" cy="640" r="7"/><circle cx="318" cy="520" r="7"/><circle cx="418" cy="548" r="7"/><circle cx="500" cy="392" r="7"/><circle cx="578" cy="292" r="7"/></g>
+        <g font-size="22" font-weight="650" fill="#14293b" stroke="#fff" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+          <a href="#rhode-island"><text x="62" y="722" stroke="#f3dfa4">Rhode Island</text></a>
+          <a href="#ann-arbor"><text x="318" y="430" text-anchor="middle">Ann Arbor</text></a>
+          <a href="#the-turn"><text x="474" y="584">First robotics class</text></a>
+          <a href="#teaching"><text x="540" y="406">Teaching</text></a>
+          <a href="#under-the-ice"><text x="552" y="270" text-anchor="end">Under the ice</text></a>
+          <a href="#next"><text x="676" y="60" text-anchor="end">Open water</text></a>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
 
-      <a class="joint" href="#hero" data-target="hero" transform="translate(20,20)">
-        <circle class="outer" r="7"></circle>
-        <circle class="inner" r="3"></circle>
-        <text class="joint-label" x="14" y="4">Home</text>
-      </a>
-      <a class="joint" href="#about" data-target="about" transform="translate(20,143)">
-        <circle class="outer" r="7"></circle>
-        <circle class="inner" r="3"></circle>
-        <text class="joint-label" x="14" y="4">About</text>
-      </a>
-      <a class="joint" href="#work-experience" data-target="work-experience" transform="translate(20,267)">
-        <circle class="outer" r="7"></circle>
-        <circle class="inner" r="3"></circle>
-        <text class="joint-label" x="14" y="4">Experience</text>
-      </a>
-      <a class="joint" href="#projects" data-target="projects" transform="translate(20,390)">
-        <circle class="outer" r="7"></circle>
-        <circle class="inner" r="3"></circle>
-        <text class="joint-label" x="14" y="4">Projects</text>
-      </a>
-      <a class="joint" href="#skills" data-target="skills" transform="translate(20,513)">
-        <circle class="outer" r="7"></circle>
-        <circle class="inner" r="3"></circle>
-        <text class="joint-label" x="14" y="4">Skills</text>
-      </a>
-      <a class="joint" href="#hobbies" data-target="hobbies" transform="translate(20,637)">
-        <circle class="outer" r="7"></circle>
-        <circle class="inner" r="3"></circle>
-        <text class="joint-label" x="14" y="4">Off Duty</text>
-      </a>
-      <a class="joint" href="#contact" data-target="contact" transform="translate(20,760)">
-        <circle class="outer" r="7"></circle>
-        <circle class="inner" r="3"></circle>
-        <text class="joint-label" x="14" y="4">Contact</text>
-      </a>
-    </svg>
-  </nav>
+<section class="band" id="story">
+  <div class="in story">
+    <figure class="portrait">
+      <img src="./assets/profile.webp" width="640" height="876" alt="Lucas Swierad standing under stone arches that look out over the ocean">
+      <figcaption>Me, by the water, which turned out to be a theme.</figcaption>
+    </figure>
+    <div>
+      <h2>I didn't know robotics was a major</h2>
+      <p class="lede">A navigator draws a circle around every position to show how sure they are of it. These are mine. The bigger the circle, the less I knew where I was going.</p>
+      <ol class="track">
+        <li id="rhode-island"><div class="fix" style="--u:84" aria-hidden="true"></div><div class="txt">
+          <p class="when">Rhode Island</p>
+          <h3>A small school, and a club that didn't exist yet</h3>
+          <p>My high school had no FIRST Robotics team and no coding club. I loved learning, so I took as many advanced classes as I could, even giving up senior-year gym to fit in one more. That same year I started the school's first coding club.</p>
+        </div></li>
+        <li id="ann-arbor"><div class="fix" style="--u:148" aria-hidden="true"></div><div class="txt">
+          <p class="when">Ann Arbor, 2023</p>
+          <h3>Computer science, on good advice</h3>
+          <p>I came to Michigan without knowing it had a robotics major. I chose computer science because someone I trusted suggested it. After a year I was questioning that choice: I couldn't see how my intro classes connected to anything in the physical world.</p>
+        </div></li>
+        <li id="the-turn"><div class="fix" style="--u:92" aria-hidden="true"></div><div class="txt">
+          <p class="when">The turn</p>
+          <h3>Then code started to move things</h3>
+          <p>Building an underwater vehicle in ENGR 100 nearly made me a naval architect. My first robotics class settled it. I declared robotics as a second degree instead of switching, because the problems I wanted most needed both, and I got my love of learning back.</p>
+        </div></li>
+        <li id="teaching"><div class="fix" style="--u:58" aria-hidden="true"></div><div class="txt">
+          <p class="when">2026</p>
+          <h3>Teaching it, and testing the alternative</h3>
+          <p>I became an Instructional Aide for Human-Robot Systems. Finding a different explanation for each student is the part I enjoy most, and it made me understand the material better myself.</p>
+          <p>That summer I tried site reliability engineering at Barracuda Networks, to see another side of computer science. I learned a lot, and it confirmed that I wanted to work on robots.</p>
+        </div></li>
+        <li id="under-the-ice"><div class="fix" style="--u:32" aria-hidden="true"></div><div class="txt">
+          <p class="when">October 2026</p>
+          <h3>Under the ice</h3>
+          <p>In my senior year I joined the Robotic Exploration Lab, my first research lab, to help teams of underwater robots find their way beneath sea ice. It gave me open-ended questions, and one in particular that I want to keep working on.</p>
+        </div></li>
+        <li class="next"><div class="fix" style="--u:116" aria-hidden="true"></div><div class="txt">
+          <p class="when">Next</p>
+          <h3>Open water</h3>
+          <p>I'm staying at Michigan through May 2027 to work in the lab and teach. After that I want to do graduate research. The circle is wide again, but this time I know the heading. <a href="#next">Where I want to go</a></p>
+        </div></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-  <main id="main">
+<section class="band under" id="research">
+  <svg class="sheet" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V62C1400 60 1390 78 1340 78S1270 70 1240 72S1190 94 1120 92S1050 74 1000 76S930 88 870 86S800 66 740 68S650 82 590 80S520 96 450 94S380 72 320 74S230 88 170 86S70 66 0 70Z" fill="#dff1f8"/><path d="M0 0H1440V34C1330 34 1300 46 1200 44S1080 32 980 34S840 48 720 46S560 34 460 36S300 50 200 48S80 34 0 36Z" fill="#fff"/></svg>
+  <div class="in">
+    <h2>Under ice, distance is a question of time</h2>
+    <p class="lede">A robot beneath the ice can't surface for a GPS fix. It listens for a sound sent at a known moment, times how long the sound took to arrive, and turns that delay into a distance. This only works if both clocks agree, and clocks drift.</p>
+    <div class="duo">
+      <div class="lab">
+        <svg viewBox="0 0 560 390" role="img" aria-label="An underwater vehicle below sea ice, surrounded by a circle that grows with clock error">
+          <defs><clipPath id="tank"><rect width="560" height="390"/></clipPath><linearGradient id="hull" x2="0" y2="1"><stop stop-color="#ffd76a"/><stop offset="1" stop-color="#d99a17"/></linearGradient></defs>
+          <g clip-path="url(#tank)">
+            <rect width="560" height="390" fill="#07263c"/>
+            <path d="M0 0H560V28C530 28 520 38 480 38S420 30 390 31S340 42 300 41S230 29 190 31S130 40 90 39S40 28 0 31Z" fill="#dff1f8"/>
+            <path d="M88 34V92" stroke="#dff1f8" stroke-width="2.5"/>
+            <rect x="77" y="90" width="22" height="36" rx="5" fill="#ff8fc4"/>
+            <g fill="none" stroke="#7cc4e2" stroke-width="2" opacity=".55"><circle cx="88" cy="108" r="46"/><circle cx="88" cy="108" r="84" opacity=".7"/><circle cx="88" cy="108" r="122" opacity=".5"/><circle cx="88" cy="108" r="160" opacity=".3"/></g>
+            <circle id="ring" cx="350" cy="222" r="100" fill="#ff8fc4" fill-opacity=".2" stroke="#ff8fc4" stroke-width="3"/>
+            <path d="M292 210L268 192V252L292 234Z" fill="#b57d0d"/>
+            <rect x="286" y="201" width="128" height="42" rx="21" fill="url(#hull)"/>
+            <path d="M330 201L340 182H352L350 201Z" fill="#d99a17"/>
+            <circle cx="394" cy="222" r="8" fill="#07263c"/><rect x="304" y="207" width="70" height="5" rx="2.5" fill="#fff" opacity=".55"/>
+          </g>
+        </svg>
+        <label for="offset">How far off is the clock?</label>
+        <input type="range" id="offset" min="0" max="5" step="0.05" value="2.5">
+        <div class="read" aria-live="off">
+          <div><span>Clock error</span><b id="outTime">320 µs</b></div>
+          <div><span>Range error</span><b id="outDist">47 cm</b></div>
+        </div>
+        <p class="note">Assumes sound travels about 1,500 m/s in seawater. The slider is logarithmic and the circle isn't to scale.</p>
+      </div>
+      <div>
+        <h3>The time I trusted the datasheet</h3>
+        <p style="margin-top:14px">I built a model of a chip-scale atomic clock and matched it to the manufacturer's published curve. It said aging would dominate the error. The datasheet only gave a worst case, though, so I went looking for real clocks.</p>
+        <p>A published study of 38 of them on the ocean floor showed that, on average, they aged 10 to 100 times more slowly than the datasheet allowed. My model had matched its source and still given a misleading answer. With aging corrected, temperature mattered most.</p>
+        <p>That's the question I keep coming back to. Robots act on ranges, maps, and predictions that may be wrong. I want them to know how much to believe each one.</p>
+        <p class="note">Ongoing lab research. Code isn't public.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section id="hero">
-      <div class="hero-grid">
+<section class="band work" id="projects">
+  <div class="in">
+    <h2>Things I've built along the way</h2>
+    <div class="big">
+      <article>
+        <a class="pic" id="ballbot-play" href="./assets/ballbot.mp4">
+          <img src="./assets/ballbot-square.webp" width="797" height="837" loading="lazy" alt="Three-wheeled robot balancing on top of a basketball on a lab table">
+          <span class="playb">Watch it balance</span>
+        </a>
         <div>
-          <p class="eyebrow">Robotics &amp; Software Engineer</p>
-          <h1>Lucas <span class="accent">Swierad</span></h1>
-          <p class="hero-sub">Computer Science + Robotics @ University of Michigan. Building intelligent systems at the intersection of software, AI, and robotics.</p>
+          <h3>Self-balancing ball-bot</h3>
+          <p>A robot that stays upright on a basketball. I designed and built the three-omni-wheel drive, from the 3D-printed parts to the math that turns body motion into wheel commands. A 100 Hz control loop links a Raspberry Pi and an RP2040 for sensing, state estimation, and actuation.</p>
+          <p style="margin-top:12px">I then compared feedforward, PID, and combined wheel-speed control using encoder feedback.</p>
+          <p class="with">Python, Raspberry Pi, RP2040, LCM, Onshape</p>
+          <p class="go"><span class="plain">Code available on request</span></p>
+        </div>
+      </article>
+      <article>
+        <div class="pic"><img src="./assets/thumbs/lidar-segmentation.svg" width="960" height="540" loading="lazy" alt="Schematic: image features from a frozen SAM encoder are distilled into a LiDAR backbone"></div>
+        <h3>Open-vocabulary LiDAR segmentation</h3>
+        <p>In a 4-person team, extended Vernata, a self-supervised LiDAR pretraining framework, by replacing its DINOv2 image teacher with frozen SAM 2 and SAM 3 features. The models reached 47.1% mIoU on SemanticKITTI (driving) and 31.3% on WildScenes (off-road), evaluated against a supervised PTv3 baseline.</p>
+        <p class="with">PyTorch, SAM 2, SAM 3, AnyUp, Point Transformer V3</p>
+      </article>
+      <article>
+        <div class="pic"><img src="./assets/project-4dgs.webp" width="960" height="540" loading="lazy" alt="Gaussian-splat reconstructions of a person doing jumping jacks under three settings"></div>
+        <h3>Reconstructing scenes that move</h3>
+        <p>Extended the official 4D Gaussian Splatting code with a learned gate that separates moving parts of a scene from still ones, and benchmarked it on the D-NeRF and HyperNeRF datasets.</p>
+        <p class="with">PyTorch, 4D Gaussian Splatting, GroundingDINO, SAM 2</p>
+        <p class="go"><a href="https://lucasswierad.github.io/DeepRobFinalProjectWebsite/" target="_blank" rel="noopener noreferrer">Read the write-up</a><a href="https://github.com/LucasSwierad/DeepRobFinalProject" target="_blank" rel="noopener noreferrer">4DGS code on GitHub</a></p>
+      </article>
+      <article>
+        <div class="pic"><img src="./assets/thumbs/world-models.svg" width="960" height="540" loading="lazy" alt="Schematic: a pretrained world model predicts the next state and is updated online"></div>
+        <h3>World models that adapt</h3>
+        <p>With a Michigan Data Science Team research group, worked on online learning and Bayesian methods that adapt pretrained world models when the dynamics change, evaluated on DeepMind Control Suite tasks.</p>
+        <p class="with">PyTorch, DeepMind Control Suite</p>
+      </article>
+      <article>
+        <div class="pic"><img src="./assets/thumbs/ik-solver.svg" width="960" height="540" loading="lazy" alt="Schematic: a three-link robot arm stepping toward a target point"></div>
+        <h3>Inverse kinematics solver</h3>
+        <p>A C++ solver that finds the joint angles that put a robot arm where you want it, using the Jacobian pseudo-inverse and gradient descent. It runs behind an asynchronous service that takes motion requests and returns joint trajectories.</p>
+        <p class="with">C++, Eigen, RIX middleware</p>
+        <p class="go"><span class="plain">Code available on request</span></p>
+      </article>
+    </div>
+    <ul class="more">
+      <li><h3>Robot Task Platform</h3><div><p>An event-driven hardware-in-the-loop platform that runs robot test jobs in isolated Kubernetes pods on AWS EKS. A Java and Spring Boot control plane orchestrates runs, and a Next.js operator console launches tests, monitors telemetry, and gates production certification.</p><p class="with">Java, Spring Boot, gRPC, Kubernetes, Terraform, Next.js</p><p class="go"><span class="plain">Code available on request</span></p></div></li>
+      <li><h3>CAEN Google File Cleaner</h3><div><p>A web app that helps University of Michigan faculty and staff find and clean up Google Drive files in bulk.</p><p class="with">FastAPI, Next.js, PostgreSQL, Redis, AWS</p><p class="go"><a href="https://mgenie.engin.umich.edu/file-cleaner" target="_blank" rel="noopener noreferrer">Open File Cleaner</a><span class="plain">Needs a U-M email</span></p></div></li>
+      <li><h3>AI-powered bug tracker</h3><div><p>A full-stack bug tracker that uses Google Gemini to summarize past bugs and surface recurring patterns.</p><p class="with">React, FastAPI, MongoDB, Gemini</p><p class="go"><span class="plain">Code available on request</span></p></div></li>
+      <li><h3>Multi-agent MCP assistant</h3><div><p>A planner agent that splits a request into tasks and hands them to specialist agents for web research, calendar and email, and summarizing.</p><p class="with">Python, Model Context Protocol</p><p class="go"><a href="https://github.com/LucasSwierad/MCP_Agent_project" target="_blank" rel="noopener noreferrer">MCP assistant code on GitHub</a></p></div></li>
+    </ul>
+  </div>
+</section>
 
-          <div class="telemetry">
-            <span>STATUS: <b>ONLINE</b></span>
-            <span>LOCATION: <b>Ann Arbor, MI</b></span>
-            <span>DEGREE_ETA: <b>05.2027</b></span>
-            <span aria-hidden="true"><span class="cursor"></span></span>
+<section class="band" id="work-experience">
+  <div class="in">
+    <h2>Experience</h2>
+    <ol class="log">
+        <li>
+          <p class="when">Jan 2027 to May 2027</p>
+          <div>
+            <h3>Incoming Instructional Aide, Deep Robot Perception (ROB 430)</h3>
+            <p class="org">University of Michigan College of Engineering</p>
+            <ul><li>Will lead weekly lab sections on convolutional networks, object detection, segmentation, and independent open-ended research projects.</li></ul>
           </div>
-
-          <div class="btn-row">
-            <a class="btn primary" href="./assets/resume-cs.pdf" target="_blank" rel="noopener">View SWE Resume</a>
-            <a class="btn primary" href="./assets/resume-rob.pdf" target="_blank" rel="noopener">View ROB Resume</a>
-            <a class="btn" href="#contact">Contact</a>
+        </li>
+        <li>
+          <p class="when">Oct 2026 to now</p>
+          <div>
+            <h3>Undergraduate Research Assistant</h3>
+            <p class="org">Robotic Exploration Lab, University of Michigan</p>
+            <ul><li>Built a stochastic chip-scale atomic clock (CSAC) drift model in Python, validated against datasheet Allan deviation, and integrated it into a multi-agent HoloOcean simulation to quantify clock-induced range error.</li><li>Work in a 4-person team to scope, specify, and integrate CSAC timing interfaces and acoustic hardware for one-way travel time AUV navigation.</li><li>Evaluated low-frequency (500 Hz to 2 kHz) acoustic transducers and Popoto modems for microsecond-accurate underwater ranging.</li><li>Configured embedded microcomputers to acquire real-time acoustic payload data for GPS-denied localization.</li></ul>
           </div>
-
-          <div class="socials">
-            <a href="https://www.linkedin.com/in/lswierad00/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a href="https://github.com/LucasSwierad" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </li>
+        <li>
+          <p class="when">Sep 2026 to now</p>
+          <div>
+            <h3>Software Engineering Intern</h3>
+            <p class="org">Michigan Kidney Translational Medicine Center (MiKTMC)</p>
+            <ul><li>Self-hosted and configured a Linux server running Arvados, writing the YAML cluster, service, and deployment configuration for data infrastructure designed to scale to 1,000+ TB.</li><li>Developing a web application and database system in PHP and Laravel to replace Arvados for managing the center's research data.</li><li>Developed automated Python and Bash pipelines to organize and parse genomic and clinical datasets.</li></ul>
           </div>
-        </div>
-
-        <div class="frame hero-frame">
-          <span class="corner tl"></span><span class="corner tr"></span>
-          <span class="corner bl"></span><span class="corner br"></span>
-          <img src="./assets/profile.webp" width="640" height="876" fetchpriority="high"
-               alt="Portrait of Lucas Swierad under stone arches overlooking the ocean">
-        </div>
+        </li>
+        <li>
+          <p class="when">Jun to Aug 2026</p>
+          <div>
+            <h3>Site Reliability Engineering Intern</h3>
+            <p class="org">Barracuda Networks</p>
+            <ul><li>Migrated 14 active CI/CD pipelines from Jenkins to GitHub Actions, enabling retirement of the organization's legacy Jenkins infrastructure.</li><li>Used Terraform to provision Azure managed identities and Key Vault access for runtime secret retrieval, eliminating persistent credentials from CI/CD configuration.</li></ul>
+          </div>
+        </li>
+        <li>
+          <p class="when">Jan 2026 to now</p>
+          <div>
+            <h3>Software Engineering Fellow, Multidisciplinary Design Program</h3>
+            <p class="org">U-M CAEN</p>
+            <ul><li>Developed a modular full-stack workflow automation platform (React and Node.js) built for 33,000+ faculty and staff, integrating calendar, file, and notification workflows.</li><li>Built FastAPI / SQLModel backend services for a Google Workspace storage-reclamation app, with OAuth 2.0 restricted to @umich.edu accounts and a Drive indexing service backed by Redis and PostgreSQL.</li><li>Containerized the backend with Docker and set up CI and deployment to AWS App Runner with secure secret handling.</li></ul>
+          </div>
+        </li>
+        <li>
+          <p class="when">Jan 2026 to now</p>
+          <div>
+            <h3>Instructional Aide, Human-Robot Systems (ROB 204)</h3>
+            <p class="org">University of Michigan College of Engineering</p>
+            <ul><li>Lead weekly lab and discussion sections for 60+ students on teleoperation, automation, situation awareness, interface design, and ethical robotics design.</li><li>Mentor student teams through stakeholder interviews, requirements, usability studies, risk assessment, and iterative prototyping.</li></ul>
+          </div>
+        </li>
+    </ol>
+    <div class="edu">
+      <div>
+        <h3>University of Michigan</h3>
+        <p style="margin-top:10px">B.S.E. Robotics and B.S.E. Computer Science, expected May 2027</p>
+        <p style="margin-top:10px">Dean's List and University Honors, Fall 2023 and Winter 2026</p>
       </div>
-    </section>
+      <ul><li>ROB 330 SLAM &amp; Navigation</li><li>ROB 535 Self-Driving Cars</li><li>ROB 430 Deep Robot Perception</li><li>ROB 472 Marine Robotics</li><li>ROB 320 Robot Operating Systems</li><li>ROB 311 How to Make Robots</li><li>ROB 298 Robot Dynamics &amp; Simulation</li><li>ENGR 100 Underwater Vehicle</li><li>EECS 442 Computer Vision</li><li>EECS 445 Machine Learning</li><li>EECS 485 Web Systems</li><li>EECS 281 Data Structures &amp; Algorithms</li><li>EECS 370 Computer Organization</li></ul>
+    </div>
+  </div>
+</section>
 
-    <section id="about">
-      <div class="section-head">
-        <p class="eyebrow">Spec Sheet</p>
-        <h2>About</h2>
-      </div>
-      <p class="about-lede">I'm a Computer Science + Robotics student at the University of Michigan (graduating May 2027). I do underwater robot navigation research in the Robotic Exploration Lab, and I've shipped production infrastructure and full-stack software at Barracuda Networks, U-M CAEN, and MiKTMC. I'm most interested in robot perception, SLAM, and autonomous systems.</p>
-
-      <div class="about-grid">
-        <div class="spec-card">
-          <h3>Education</h3>
+<section class="band skills" id="skills">
+  <div class="in">
+    <h2>What I work with</h2>
+    <p class="tip" id="tip" aria-live="polite">Bigger dots are skills I've used in more of the work on this page. Point at any skill to see where.</p>
+    <svg id="map" viewBox="-35 -35 1590 1590" role="group" aria-label="Skill map"></svg>
+    <ul class="lists">
+        <li style="--c:#0b7fc2"><h3>Software</h3>
           <ul>
-            <li>B.S.E. Computer Science</li>
-            <li>B.S.E. Robotics</li>
-            <li>University of Michigan — Expected May 2027</li>
-            <li>Honors: Dean's List / University Honors (Fall 2023, Winter 2026)</li>
-          </ul>
-        </div>
-        <div class="spec-card">
-          <h3>Focus Areas</h3>
+            <li><h4>Languages</h4><ul><li data-in="Under-ice research|Ball-bot|LiDAR segmentation|4D reconstruction|MiKTMC|CAEN|MCP assistant">Python</li><li data-in="IK solver">C++</li><li>C</li><li data-in="Robot Task Platform">Java</li><li data-in="CAEN|Robot Task Platform|Bug tracker">TypeScript / JavaScript</li><li data-in="CAEN|Robot Task Platform">SQL</li><li data-in="MiKTMC">PHP</li><li data-in="MiKTMC">Bash</li><li>MATLAB</li><li>Julia</li></ul></li>
+            <li><h4>Web &amp; backend</h4><ul><li data-in="CAEN|Bug tracker">React</li><li data-in="CAEN|Robot Task Platform">Next.js</li><li data-in="CAEN">Node.js</li><li data-in="CAEN|Bug tracker">FastAPI</li><li>Flask</li><li data-in="Robot Task Platform">Spring Boot</li><li data-in="Robot Task Platform">gRPC</li><li data-in="MiKTMC">Laravel</li></ul></li>
+            <li><h4>Databases</h4><ul><li data-in="CAEN|Robot Task Platform">PostgreSQL</li><li data-in="CAEN">Redis</li><li data-in="Bug tracker">MongoDB</li></ul></li>
+          </ul></li>
+        <li style="--c:#5b55b5"><h3>Cloud &amp; DevOps</h3>
           <ul>
-            <li>Robot Perception &amp; SLAM</li>
-            <li>Marine / Underwater Autonomy</li>
-            <li>Controls &amp; Embedded Systems</li>
-            <li>Cloud Infrastructure &amp; DevOps</li>
-          </ul>
-        </div>
-        <div class="spec-card coursework">
-          <h3>Relevant Coursework</h3>
-          <ul class="course-list">
-            <li><span class="code">ROB 330</span>SLAM &amp; Navigation</li>
-            <li><span class="code">ROB 535</span>Self-Driving Cars</li>
-            <li><span class="code">ROB 430</span>Deep Robot Perception</li>
-            <li><span class="code">ROB 320</span>Robot Operating Systems</li>
-            <li><span class="code">ROB 311</span>How to Make Robots</li>
-            <li><span class="code">ROB 472</span>Marine Robotics</li>
-            <li><span class="code">ROB 298</span>Robot Dynamics &amp; Simulation</li>
-            <li><span class="code">EECS 442</span>Computer Vision</li>
-            <li><span class="code">EECS 445</span>Machine Learning</li>
-            <li><span class="code">EECS 485</span>Web Systems</li>
-            <li><span class="code">EECS 281</span>Data Structures &amp; Algorithms</li>
-            <li><span class="code">EECS 370</span>Computer Organization</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="work-experience">
-      <div class="section-head">
-        <p class="eyebrow">Operation Log</p>
-        <h2>Work Experience</h2>
-      </div>
-
-      <div class="job">
-        <div class="job-date">OCT 2026 —<br>PRESENT</div>
-        <div>
-          <h3>Undergraduate Research Assistant</h3>
-          <span class="job-org">UMich Robotic Exploration Lab — Ann Arbor, MI</span>
+            <li><h4>Cloud</h4><ul><li data-in="CAEN|Robot Task Platform">AWS</li><li data-in="Barracuda">Azure</li><li data-in="Barracuda|Robot Task Platform">Terraform</li></ul></li>
+            <li><h4>CI/CD</h4><ul><li data-in="Barracuda|Robot Task Platform">GitHub Actions</li><li data-in="Barracuda">Jenkins</li></ul></li>
+            <li><h4>Systems</h4><ul><li data-in="CAEN">Docker</li><li data-in="Robot Task Platform">Kubernetes</li><li data-in="MiKTMC">Linux</li><li data-in="MiKTMC">Arvados</li><li>Ansible</li></ul></li>
+          </ul></li>
+        <li style="--c:#0a8285" data-r="205"><h3>Hardware</h3>
           <ul>
-            <li>Collaborated in a 4-person team to scope, specify, and integrate Chip-Scale Atomic Clock (CSAC) timing interfaces and acoustic hardware for One-Way Travel Time AUV navigation.</li>
-            <li>Evaluated low-frequency (500 Hz–2 kHz) acoustic transducers and Popoto modems to support microsecond-accurate underwater range estimation.</li>
-            <li>Configured embedded microcomputers to acquire real-time acoustic payload data and support onboard signal-processing algorithms for GPS-denied localization.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="job">
-        <div class="job-date">SEP 2026 —<br>PRESENT</div>
-        <div>
-          <h3>Software Engineering Intern</h3>
-          <span class="job-org">Michigan Kidney Translational Medicine Center (MiKTMC) — Ann Arbor, MI</span>
+            <li><h4>Embedded</h4><ul><li data-in="Ball-bot">Raspberry Pi</li><li data-in="Ball-bot">RP2040</li><li>Embedded Linux</li></ul></li>
+            <li><h4>Time &amp; sound</h4><ul><li data-in="Under-ice research">Atomic clocks (CSAC)</li><li data-in="Under-ice research">Allan deviation</li><li data-in="Under-ice research">Popoto modems</li></ul></li>
+            <li><h4>Design &amp; build</h4><ul><li data-in="Ball-bot">Onshape</li><li data-in="Ball-bot">3D printing</li><li>SolidWorks</li></ul></li>
+          </ul></li>
+        <li style="--c:#85573a"><h3>Teaching</h3>
           <ul>
-            <li>Self-hosted and configured a Linux server to run the Arvados platform, authoring YAML configuration for cluster, service, and deployment settings in a biomedical data infrastructure designed to scale to 1,000+ TB.</li>
-            <li>Developed and maintained automated Python and Bash scripts for biomedical data ingestion, processing, and ETL workflows across 100+ TB of genomic and clinical datasets.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="job">
-        <div class="job-date">JUN 2026 —<br>AUG 2026</div>
-        <div>
-          <h3>Site Reliability Engineering Intern</h3>
-          <span class="job-org">Barracuda Networks — Ann Arbor, MI</span>
+            <li><h4>In the lab</h4><ul><li data-in="ROB 204">Leading lab sections</li><li data-in="ROB 204">Mentoring teams</li><li data-in="ROB 204">Usability studies</li></ul></li>
+          </ul></li>
+        <li style="--c:#a87400" data-r="150"><h3>Perception &amp; ML</h3>
           <ul>
-            <li>Migrated 14 active CI/CD pipelines from Jenkins to GitHub Actions, enabling retirement of the organization's legacy Jenkins infrastructure.</li>
-            <li>Hardened Azure deployment workflows by using Terraform to provision managed identities and Azure Key Vault access for runtime secret retrieval, eliminating persistent credentials from CI/CD configuration.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="job">
-        <div class="job-date">JAN 2026 —<br>PRESENT</div>
-        <div>
-          <h3>Software Engineering Fellow (Multidisciplinary Design Program)</h3>
-          <span class="job-org">UM CAEN — Ann Arbor, MI</span>
+            <li><h4>Libraries</h4><ul><li data-in="LiDAR segmentation|4D reconstruction|World models">PyTorch</li><li>OpenCV</li><li>NumPy</li><li>scikit-learn</li></ul></li>
+            <li><h4>3D vision</h4><ul><li data-in="LiDAR segmentation">LiDAR segmentation</li><li data-in="LiDAR segmentation">Point Transformer V3</li><li data-in="4D reconstruction">Gaussian splatting</li></ul></li>
+            <li><h4>Vision models</h4><ul><li data-in="LiDAR segmentation|4D reconstruction">SAM 2 / SAM 3</li><li data-in="4D reconstruction">GroundingDINO</li></ul></li>
+            <li><h4>Adaptation</h4><ul><li data-in="World models">World models</li><li data-in="World models">Bayesian methods</li><li data-in="World models">Online learning</li></ul></li>
+          </ul></li>
+        <li style="--c:#d03a4a"><h3>Robotics</h3>
           <ul>
-            <li>Developed a modular full-stack workflow automation platform (React + Node.js) built for 33,000+ faculty and staff, integrating calendar, file, and notification workflows.</li>
-            <li>Built FastAPI / SQLModel backend services for a Google Workspace storage-reclamation app, with OAuth 2.0 restricted to @umich.edu accounts and a Drive indexing service backed by Redis caching and PostgreSQL.</li>
-            <li>Containerized the backend with Docker and configured CI/deployment to AWS App Runner, managing production environment configuration and enforcing secure secret handling.</li>
-          </ul>
-        </div>
+            <li><h4>Navigation</h4><ul><li data-in="Under-ice research">Acoustic ranging</li><li data-in="Ball-bot">State estimation</li><li>SLAM</li></ul></li>
+            <li><h4>Control</h4><ul><li data-in="Ball-bot">PID control</li><li data-in="IK solver">Inverse kinematics</li><li data-in="IK solver">Eigen</li></ul></li>
+            <li><h4>Middleware</h4><ul><li>ROS 2</li><li data-in="Ball-bot">LCM</li><li data-in="IK solver">RIX</li></ul></li>
+            <li><h4>Simulation</h4><ul><li data-in="Under-ice research">HoloOcean</li><li data-in="Under-ice research">Unreal Engine</li><li>Gazebo</li></ul></li>
+          </ul></li>
+    </ul>
+  </div>
+</section>
+
+<section class="off" id="hobbies">
+  <img src="./assets/volleyball.webp" width="1500" height="1000" loading="lazy" alt="A player in the air about to hit a volleyball in a University of Michigan gym">
+  <div>
+    <h2>Off the clock</h2>
+    <p>When I'm not in the lab I'm usually playing something: volleyball, basketball, or golf.</p>
+  </div>
+</section>
+
+<section class="ahead" id="next">
+  <svg class="sky" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="night" x2="0" y2="1"><stop stop-color="#050d1c"/><stop offset="1" stop-color="#1b4a6b"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#14506f"/><stop offset="1" stop-color="#0a2036"/></linearGradient><linearGradient id="moon" x2="1" y2="1"><stop stop-color="#fdf4d8"/><stop offset="1" stop-color="#d8c48c"/></linearGradient></defs>
+    <rect width="1440" height="460" fill="url(#night)"/>
+    <g fill="#fff"><circle cx="483" cy="77" r="1" opacity="0.9"/><circle cx="811" cy="122" r="1.3" opacity="0.4"/><circle cx="136" cy="5" r="2.4" opacity="0.9"/><circle cx="592" cy="204" r="1" opacity="0.4"/><circle cx="1065" cy="137" r="1.8" opacity="0.6"/><circle cx="353" cy="211" r="1" opacity="0.6"/><circle cx="439" cy="241" r="1" opacity="0.9"/><circle cx="533" cy="204" r="1.8" opacity="0.4"/><circle cx="337" cy="79" r="1.8" opacity="0.9"/><circle cx="762" cy="22" r="1.8" opacity="0.9"/><circle cx="794" cy="129" r="1.3" opacity="0.4"/><circle cx="506" cy="121" r="1.8" opacity="0.4"/><circle cx="1121" cy="215" r="1.8" opacity="0.4"/><circle cx="597" cy="146" r="1.8" opacity="0.9"/><circle cx="399" cy="105" r="2.4" opacity="0.9"/><circle cx="590" cy="110" r="2.4" opacity="0.4"/><circle cx="477" cy="78" r="1.8" opacity="0.4"/><circle cx="166" cy="11" r="2.4" opacity="0.9"/><circle cx="574" cy="132" r="2.4" opacity="0.9"/><circle cx="702" cy="37" r="1.3" opacity="0.4"/><circle cx="845" cy="233" r="1.3" opacity="0.9"/><circle cx="1295" cy="112" r="1.8" opacity="0.4"/><circle cx="728" cy="111" r="1.8" opacity="0.9"/><circle cx="1143" cy="50" r="1.8" opacity="0.4"/><circle cx="126" cy="181" r="1.3" opacity="0.6"/><circle cx="1192" cy="157" r="1.3" opacity="0.4"/><circle cx="678" cy="239" r="1.3" opacity="0.6"/><circle cx="940" cy="6" r="1" opacity="0.6"/><circle cx="1428" cy="21" r="1.8" opacity="0.9"/><circle cx="1382" cy="245" r="1.8" opacity="0.4"/><circle cx="661" cy="73" r="1.8" opacity="0.4"/><circle cx="1335" cy="105" r="1" opacity="0.6"/><circle cx="1265" cy="49" r="2.4" opacity="0.6"/><circle cx="279" cy="64" r="2.4" opacity="0.9"/><circle cx="325" cy="84" r="1" opacity="0.6"/><circle cx="91" cy="116" r="1.3" opacity="0.6"/><circle cx="742" cy="74" r="1" opacity="0.6"/><circle cx="424" cy="108" r="1.3" opacity="0.4"/><circle cx="121" cy="15" r="1" opacity="0.9"/><circle cx="345" cy="152" r="1.3" opacity="0.9"/><circle cx="83" cy="139" r="2.4" opacity="0.9"/><circle cx="510" cy="82" r="1" opacity="0.4"/><circle cx="1083" cy="74" r="2.4" opacity="0.9"/><circle cx="410" cy="122" r="1.3" opacity="0.4"/><circle cx="898" cy="105" r="2.4" opacity="0.4"/><circle cx="448" cy="107" r="2.4" opacity="0.4"/><circle cx="1325" cy="227" r="2.4" opacity="0.4"/><circle cx="1021" cy="48" r="1" opacity="0.4"/><circle cx="520" cy="64" r="1.3" opacity="0.9"/><circle cx="426" cy="197" r="1.3" opacity="0.6"/><circle cx="535" cy="36" r="1.8" opacity="0.4"/><circle cx="644" cy="144" r="1" opacity="0.9"/><circle cx="825" cy="246" r="1" opacity="0.6"/><circle cx="793" cy="23" r="2.4" opacity="0.4"/><circle cx="1172" cy="230" r="1.3" opacity="0.6"/><circle cx="606" cy="168" r="2.4" opacity="0.9"/><circle cx="645" cy="208" r="2.4" opacity="0.9"/><circle cx="440" cy="167" r="1.8" opacity="0.6"/><circle cx="803" cy="244" r="2.4" opacity="0.4"/><circle cx="573" cy="246" r="1.3" opacity="0.4"/><circle cx="808" cy="230" r="1.3" opacity="0.6"/><circle cx="1366" cy="219" r="1" opacity="0.4"/><circle cx="1408" cy="162" r="2.4" opacity="0.9"/><circle cx="967" cy="191" r="2.4" opacity="0.6"/><circle cx="447" cy="204" r="1" opacity="0.4"/><circle cx="321" cy="3" r="1.8" opacity="0.4"/><circle cx="810" cy="207" r="2.4" opacity="0.4"/><circle cx="1127" cy="13" r="1.3" opacity="0.4"/><circle cx="1375" cy="155" r="1.8" opacity="0.9"/><circle cx="965" cy="234" r="2.4" opacity="0.4"/><circle cx="161" cy="8" r="1" opacity="0.6"/><circle cx="1148" cy="221" r="1.8" opacity="0.9"/><circle cx="284" cy="10" r="1.8" opacity="0.4"/><circle cx="1071" cy="231" r="1" opacity="0.6"/><circle cx="710" cy="211" r="1" opacity="0.4"/><circle cx="1112" cy="116" r="2.4" opacity="0.4"/><circle cx="637" cy="99" r="1.3" opacity="0.6"/><circle cx="819" cy="24" r="1" opacity="0.4"/><circle cx="1271" cy="204" r="1.8" opacity="0.9"/><circle cx="888" cy="106" r="2.4" opacity="0.4"/><circle cx="1287" cy="225" r="1.3" opacity="0.9"/><circle cx="619" cy="238" r="2.4" opacity="0.6"/><circle cx="242" cy="204" r="1.3" opacity="0.6"/><circle cx="333" cy="45" r="1.3" opacity="0.6"/><circle cx="1012" cy="220" r="1.8" opacity="0.6"/><circle cx="1109" cy="249" r="1" opacity="0.9"/><circle cx="345" cy="1" r="1.8" opacity="0.4"/><circle cx="1116" cy="28" r="2.4" opacity="0.9"/><circle cx="1230" cy="123" r="1" opacity="0.9"/><circle cx="502" cy="105" r="1.8" opacity="0.6"/><circle cx="469" cy="196" r="1.3" opacity="0.9"/><circle cx="3" cy="173" r="1" opacity="0.9"/><circle cx="641" cy="139" r="2.4" opacity="0.9"/><circle cx="625" cy="239" r="2.4" opacity="0.9"/><circle cx="1264" cy="113" r="2.4" opacity="0.4"/><circle cx="515" cy="197" r="1.8" opacity="0.9"/><circle cx="696" cy="34" r="2.4" opacity="0.4"/><circle cx="1240" cy="36" r="1.3" opacity="0.6"/><circle cx="761" cy="50" r="1.8" opacity="0.9"/><circle cx="1271" cy="226" r="1" opacity="0.4"/><circle cx="824" cy="165" r="1.3" opacity="0.6"/><circle cx="1339" cy="95" r="1.8" opacity="0.4"/><circle cx="615" cy="226" r="1" opacity="0.9"/><circle cx="41" cy="134" r="1" opacity="0.6"/><circle cx="201" cy="40" r="1.3" opacity="0.9"/><circle cx="1014" cy="169" r="1" opacity="0.4"/><circle cx="352" cy="166" r="2.4" opacity="0.9"/><circle cx="455" cy="158" r="1.8" opacity="0.9"/><circle cx="831" cy="225" r="1.3" opacity="0.6"/><circle cx="1440" cy="56" r="1.8" opacity="0.6"/></g>
+    <circle cx="1090" cy="120" r="58" fill="url(#moon)"/><circle cx="1072" cy="104" r="11" fill="#cdb87e" opacity=".5"/><circle cx="1110" cy="138" r="16" fill="#cdb87e" opacity=".5"/>
+    <path d="M0 300H1440V460H0Z" fill="url(#sea)"/>
+    <g stroke="#fdf4d8" stroke-width="4" stroke-linecap="round" opacity=".6"><path d="M1040 318H1140"/><path d="M1062 336H1122"/><path d="M1030 356H1100"/><path d="M1074 378H1136"/></g>
+    <path d="M330 442C520 420 700 370 800 300S980 150 1040 146" fill="none" stroke="#ff8fc4" stroke-width="4" stroke-dasharray="14 11"/>
+    <g transform="translate(250 418) rotate(-7)"><path d="M6 12L-20-6V36L6 24Z" fill="#b57d0d"/><rect width="118" height="36" rx="18" fill="#e9b23a"/><rect x="14" y="5" width="66" height="5" rx="2.5" fill="#fff" opacity=".6"/><path d="M42 0L50-16H62L60 0Z" fill="#d99a17"/><circle cx="100" cy="18" r="7" fill="#07263c"/></g>
+  </svg>
+  <div class="band" style="padding-top:clamp(36px,5vw,64px)">
+    <div class="in">
+      <h2>Where I want to go: oceans, then space</h2>
+      <p class="lede">I want to build teams of robots that explore places people can't easily reach, with no GPS, little communication, and nobody nearby to step in. To do that well, they have to know how far to trust what they sense and what their teammates tell them.</p>
+      <div class="aims">
+        <div><h3>Graduate research</h3><p>Navigation and coordination for teams of marine and aerial robots, and perception that knows when it's unreliable.</p></div>
+        <div><h3>Keep teaching</h3><p>Explaining robotics to students is one of the main reasons I want to continue in school.</p></div>
+        <div><h3>Robots in the field</h3><p>Work on autonomous systems that get deployed for real ocean and space exploration.</p></div>
       </div>
-
-      <div class="job">
-        <div class="job-date">JAN 2026 —<br>PRESENT</div>
-        <div>
-          <h3>Human-Robot Systems Teaching Assistant (ROB 204)</h3>
-          <span class="job-org">University of Michigan College of Engineering — Ann Arbor, MI</span>
-          <ul>
-            <li>Led weekly laboratory and discussion sections for 60+ students, covering human-robot interaction, interface design, teleoperation, automation, situation awareness, and ethical robotics design.</li>
-            <li>Mentored student teams through the engineering design process, including stakeholder interviews, requirements development, design ideation, usability studies, risk assessment, and iterative prototyping.</li>
-          </ul>
-        </div>
+      <div class="contact" id="contact">
+        <div><h2>Heading the same way?</h2><p>I'm glad to talk about research, robotics roles, or working on something together.</p></div>
+        <ul>
+          <li><a href="mailto:lswierad@umich.edu">lswierad@umich.edu</a></li>
+          <li><a href="https://www.linkedin.com/in/lswierad00/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/LucasSwierad" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
+</main>
 
-    <section id="projects">
-      <div class="section-head">
-        <p class="eyebrow">Build Log</p>
-        <h2>Projects</h2>
-      </div>
+<footer><div class="in">© 2026 Lucas Swierad. Chart not to scale, and not for navigation.</div></footer>
 
-      <article class="project">
-        <div class="frame">
-          <span class="corner tl"></span><span class="corner tr"></span>
-          <span class="corner bl"></span><span class="corner br"></span>
-          <a class="play" href="./assets/ballbot.mp4" data-video-dialog="ballbot-dialog">
-            <span class="sr-only">Play demo video: </span>
-            <img src="./assets/project-ballbot.webp" width="960" height="540" loading="lazy" decoding="async"
-                 alt="Three-omni-wheel ball-bot balancing on a basketball on a lab table">
-            <span class="play-badge" aria-hidden="true">▶ PLAY DEMO</span>
-          </a>
-        </div>
-        <div class="project-body">
-          <p class="eyebrow">Python · Raspberry Pi · RP2040 · LCM · PID · Onshape</p>
-          <h3>Self-Balancing Omnidirectional Ball-Bot</h3>
-          <p>Designed and built a three-omni-wheel ball-bot: mechanical assembly, 3D-printed parts, and the kinematic mapping from body motion to individual wheel commands. A 100 Hz multithreaded control pipeline links a Raspberry Pi and an RP2040 over LCM for sensor acquisition, state estimation, and motor actuation. I implemented and experimentally compared feedforward, PID, and combined feedforward + PID wheel-speed control using encoder feedback.</p>
-          <ul class="links">
-            <li><a href="./assets/ballbot.mp4" target="_blank" rel="noopener">Demo <span aria-hidden="true">↗</span><span class="sr-only"> video of the ball-bot (opens in a new tab)</span></a></li>
-            <li><span class="plain">Code available on request</span></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="frame">
-          <span class="corner tl"></span><span class="corner tr"></span>
-          <span class="corner bl"></span><span class="corner br"></span>
-          <img src="./assets/thumbs/robex-owtt.svg" width="960" height="540" loading="lazy" decoding="async"
-               alt="Schematic: an acoustic beacon hung through sea ice sends timed pings to an AUV, which computes range from one-way travel time">
-        </div>
-        <div class="project-body">
-          <p class="eyebrow">AUV Navigation · CSAC Timing · Acoustic Modems · Embedded</p>
-          <h3>Under-Ice AUV Navigation (ROBEX Research)</h3>
-          <p>Research in the Robotic Exploration Lab on navigating autonomous underwater vehicles beneath ice, where GPS is unavailable. Our team is building One-Way Travel Time acoustic navigation: Chip-Scale Atomic Clocks keep a beacon and the vehicle synchronized, so range can be computed from how long each acoustic ping takes to arrive. I evaluate low-frequency transducers and Popoto modems and configure the embedded computers that capture acoustic payload data for onboard processing.</p>
-          <ul class="links">
-            <li><span class="plain">Ongoing lab research · code not public</span></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="frame">
-          <span class="corner tl"></span><span class="corner tr"></span>
-          <span class="corner bl"></span><span class="corner br"></span>
-          <img src="./assets/thumbs/ik-solver.svg" width="960" height="540" loading="lazy" decoding="async"
-               alt="Schematic: a three-link robot arm stepping toward a target point using the Jacobian pseudo-inverse update">
-        </div>
-        <div class="project-body">
-          <p class="eyebrow">C++ · Eigen · RIX Middleware</p>
-          <h3>Inverse Kinematics Solver &amp; RIX Service</h3>
-          <p>A numerical inverse-kinematics solver in C++ that uses Eigen to compute the geometric Jacobian's pseudo-inverse and converges on joint configurations by gradient descent. It runs behind <code>iksrv</code>, an asynchronous service node on the RIX middleware that accepts motion-planning requests and returns joint-configuration trajectories.</p>
-          <ul class="links">
-            <li><span class="plain">Code available on request</span></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="frame">
-          <span class="corner tl"></span><span class="corner tr"></span>
-          <span class="corner bl"></span><span class="corner br"></span>
-          <img src="./assets/project-4dgs.webp" width="960" height="540" loading="lazy" decoding="async"
-               alt="Gaussian-splat reconstructions of a person doing jumping jacks under three regularization settings">
-        </div>
-        <div class="project-body">
-          <p class="eyebrow">PyTorch · 4D Gaussian Splatting · GroundingDINO · SAM 2</p>
-          <h3>Dynamic Scene Reconstruction via Soft Mask Gating in 4DGS</h3>
-          <p>Extended the official 4DGS codebase with a learnable sigmoid-gated scalar branch to modulate multi-resolution HexPlane deformation features, benchmarked across D-NeRF and HyperNeRF datasets.</p>
-          <ul class="links">
-            <li><a href="https://lucasswierad.github.io/DeepRobFinalProjectWebsite/" target="_blank" rel="noopener noreferrer">Write-up <span aria-hidden="true">↗</span><span class="sr-only"> for the 4DGS project (opens in a new tab)</span></a></li>
-            <li><a href="https://github.com/LucasSwierad/DeepRobFinalProject" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span><span class="sr-only"> for the 4DGS project on GitHub (opens in a new tab)</span></a></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="frame">
-          <span class="corner tl"></span><span class="corner tr"></span>
-          <span class="corner bl"></span><span class="corner br"></span>
-          <img src="./assets/thumbs/robot-task-platform.svg" width="960" height="540" loading="lazy" decoding="async"
-               alt="Architecture schematic: operator console and Spring Boot control plane publish to an event bus that launches test jobs on EKS, connected to a hardware-in-the-loop bridge">
-        </div>
-        <div class="project-body">
-          <p class="eyebrow">Java · Spring Boot · gRPC · K8s/EKS · Terraform · Next.js</p>
-          <h3>Robot Task Platform</h3>
-          <p>An event-driven hardware-in-the-loop test platform that runs robot test jobs in isolated Kubernetes pods on AWS EKS. A Java / Spring Boot control plane (REST, gRPC, PostgreSQL, EventBridge/SQS) orchestrates runs, and a Next.js operator console with OIDC role-based access launches tests, monitors telemetry, and gates production certification. EKS, RDS, and DynamoDB are provisioned with Terraform; GitHub Actions CI/CD runs JUnit, Testcontainers, and Cypress suites before deploying.</p>
-          <ul class="links">
-            <li><span class="plain">Code available on request</span></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="project project--linked">
-        <div class="frame">
-          <span class="corner tl"></span><span class="corner tr"></span>
-          <span class="corner bl"></span><span class="corner br"></span>
-          <img src="./assets/project-file-cleaner.webp" width="960" height="540" loading="lazy" decoding="async"
-               alt="Screenshot of the File Cleaner web app: a Drive index sidebar next to a sortable list of Google Drive files">
-        </div>
-        <div class="project-body">
-          <p class="eyebrow">FastAPI · Next.js · PostgreSQL · Redis · AWS</p>
-          <h3>UM CAEN Google File Cleaner</h3>
-          <p>Developed a modular web application that streamlines administrative tasks by including bulk file operations and other time-saving features for faculty and staff.</p>
-          <p class="link-note">Note: link accessible with a University of Michigan email only.</p>
-          <ul class="links">
-            <li><a class="stretched" href="https://mgenie.engin.umich.edu/file-cleaner" target="_blank" rel="noopener noreferrer">Live app <span aria-hidden="true">↗</span><span class="sr-only">: UM CAEN Google File Cleaner (opens in a new tab)</span></a></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="frame">
-          <span class="corner tl"></span><span class="corner tr"></span>
-          <span class="corner bl"></span><span class="corner br"></span>
-          <img src="./assets/thumbs/bug-tracker.svg" width="960" height="540" loading="lazy" decoding="async"
-               alt="Wireframe of the bug tracker: a list of logged bugs beside an AI summary panel with a chart">
-        </div>
-        <div class="project-body">
-          <p class="eyebrow">React.js · FastAPI · MongoDB · Gemini</p>
-          <h3>AI-Powered Bug Tracker</h3>
-          <p>Built a full-stack bug tracking app with a React.js frontend and FastAPI backend, integrating Google Gemini to summarize historical bug data and surface recurring patterns.</p>
-          <ul class="links">
-            <li><span class="plain">Code available on request</span></li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="project project--linked">
-        <div class="frame">
-          <span class="corner tl"></span><span class="corner tr"></span>
-          <span class="corner bl"></span><span class="corner br"></span>
-          <img src="./assets/thumbs/mcp-agent.svg" width="960" height="540" loading="lazy" decoding="async"
-               alt="Schematic: a planner agent delegating to research, calendar/email over MCP, and summarizer sub-agents">
-        </div>
-        <div class="project-body">
-          <p class="eyebrow">Python · Model Context Protocol · Multi-Agent</p>
-          <h3>Multi-Agent MCP Assistant</h3>
-          <p>A planner agent breaks a multi-step request into tasks and delegates them to specialist sub-agents — web research, calendar and email over the Model Context Protocol, and a summarizer — then assembles the result end-to-end, e.g. "research these 5 competitors and draft a comparison doc."</p>
-          <ul class="links">
-            <li><a class="stretched" href="https://github.com/LucasSwierad/MCP_Agent_project" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">↗</span><span class="sr-only"> for the Multi-Agent MCP Assistant on GitHub (opens in a new tab)</span></a></li>
-          </ul>
-        </div>
-      </article>
-    </section>
-
-    <section id="skills">
-      <div class="section-head">
-        <p class="eyebrow">Component List</p>
-        <h2>Skills</h2>
-      </div>
-      <div class="skills-cols">
-        <div>
-          <h3>Languages</h3>
-          <ul class="tag-list">
-            <li class="tag">Python</li>
-            <li class="tag">C++</li>
-            <li class="tag">C</li>
-            <li class="tag">Java</li>
-            <li class="tag">TypeScript / JavaScript</li>
-            <li class="tag">SQL</li>
-            <li class="tag">MATLAB</li>
-            <li class="tag">Julia</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Robotics</h3>
-          <ul class="tag-list">
-            <li class="tag">ROS 2</li>
-            <li class="tag">LCM</li>
-            <li class="tag">Gazebo</li>
-            <li class="tag">Eigen</li>
-            <li class="tag">Raspberry Pi</li>
-            <li class="tag">RP2040</li>
-            <li class="tag">PID / State Estimation</li>
-            <li class="tag">Onshape / SolidWorks</li>
-          </ul>
-        </div>
-        <div>
-          <h3>ML / Perception</h3>
-          <ul class="tag-list">
-            <li class="tag">PyTorch</li>
-            <li class="tag">OpenCV</li>
-            <li class="tag">NumPy</li>
-            <li class="tag">scikit-learn</li>
-            <li class="tag">Gaussian Splatting</li>
-            <li class="tag">SAM 2 / GroundingDINO</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Software</h3>
-          <ul class="tag-list">
-            <li class="tag">React</li>
-            <li class="tag">Next.js</li>
-            <li class="tag">Node.js</li>
-            <li class="tag">FastAPI</li>
-            <li class="tag">Flask</li>
-            <li class="tag">Spring Boot</li>
-            <li class="tag">gRPC</li>
-            <li class="tag">PostgreSQL</li>
-            <li class="tag">MongoDB</li>
-            <li class="tag">Redis</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Infra / DevOps</h3>
-          <ul class="tag-list">
-            <li class="tag">AWS (EKS, App Runner)</li>
-            <li class="tag">Azure</li>
-            <li class="tag">Docker</li>
-            <li class="tag">Kubernetes</li>
-            <li class="tag">Terraform</li>
-            <li class="tag">Ansible</li>
-            <li class="tag">GitHub Actions</li>
-            <li class="tag">Jenkins</li>
-            <li class="tag">Linux</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="hobbies">
-      <div class="section-head">
-        <p class="eyebrow">Off Duty</p>
-        <h2>Beyond the Lab</h2>
-      </div>
-
-      <div class="project">
-        <div class="frame">
-          <span class="corner tl"></span><span class="corner tr"></span>
-          <span class="corner bl"></span><span class="corner br"></span>
-          <img src="./assets/hobbies.webp" width="960" height="540" loading="lazy" decoding="async"
-               alt="Pickup volleyball game in a University of Michigan gym, with players jumping at the net">
-        </div>
-        <div class="project-body">
-          <p class="eyebrow">Volleyball · Basketball · Golf</p>
-          <h3>When I'm not engineering</h3>
-          <p>I play sports like volleyball, basketball, and golf regularly and enjoy staying active outside of coursework and research.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="section-head">
-        <p class="eyebrow">Uplink</p>
-        <h2>Get In Touch</h2>
-      </div>
-      <div class="contact-box">
-        <div>
-          <h3>Let's talk.</h3>
-          <p>Open to research conversations, internships, and collaboration.</p>
-        </div>
-        <div class="contact-links">
-          <a href="mailto:lswierad@umich.edu">lswierad@umich.edu</a>
-          <a href="https://www.linkedin.com/in/lswierad00/" target="_blank" rel="noopener noreferrer">linkedin.com/in/lswierad00</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>© 2026 LUCAS SWIERAD — BUILT WITH BLUEPRINT PRECISION</footer>
-
-  <dialog id="ballbot-dialog" class="video-dialog" aria-label="Ball-bot demo video">
-    <video controls playsinline preload="none" width="720" height="1280" poster="./assets/ballbot-poster.webp">
-      <source src="./assets/ballbot.mp4" type="video/mp4">
-      Your browser can't play this video. <a href="./assets/ballbot.mp4">Download the MP4</a>.
-    </video>
-    <form method="dialog"><button class="btn" type="submit">Close</button></form>
-  </dialog>
-
-<script>
-  const sections = document.querySelectorAll('section');
-
-  // Scroll reveal (runs first so a later error can never leave sections hidden).
-  // threshold 0 + a bottom margin triggers once a section's top passes 90% of the
-  // viewport, so very short and very tall sections both reveal reliably.
-  if (document.documentElement.classList.contains('js')) {
-    const revealObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
-    sections.forEach(s => revealObserver.observe(s));
-  }
-
-  // Mobile menu
-  const menuBtn = document.getElementById('menuBtn');
-  const mobileMenu = document.getElementById('mobile-menu');
-  function setMenu(open){
-    mobileMenu.classList.toggle('open', open);
-    menuBtn.setAttribute('aria-expanded', String(open));
-  }
-  menuBtn.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
-  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
-  });
-
-  // Video thumbnails open in a dialog; without JS (or <dialog>) the link opens the MP4.
-  document.querySelectorAll('[data-video-dialog]').forEach(link => {
-    const dlg = document.getElementById(link.dataset.videoDialog);
-    if (!dlg || typeof dlg.showModal !== 'function') return;
-    const vid = dlg.querySelector('video');
-    link.addEventListener('click', e => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-      e.preventDefault();
-      dlg.showModal();
-      const p = vid.play();
-      if (p && p.catch) p.catch(() => {});
-    });
-    dlg.addEventListener('close', () => vid.pause());
-    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
-  });
-
-  // Kinematic chain rail progress + active joint
-  const joints = document.querySelectorAll('.joint');
-  const chainFill = document.getElementById('chainFill');
-  const totalLen = chainFill.getTotalLength ? chainFill.getTotalLength() : 740;
-  chainFill.style.strokeDasharray = totalLen;
-  chainFill.style.strokeDashoffset = totalLen;
-
-  function updateChain(){
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
-    chainFill.style.strokeDashoffset = totalLen - (totalLen * progress);
-
-    let activeId = sections[0].id;
-    sections.forEach(s => {
-      const rect = s.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.4) activeId = s.id;
-    });
-    joints.forEach(j => {
-      const isActive = j.dataset.target === activeId;
-      j.classList.toggle('active', isActive);
-      if (isActive) j.setAttribute('aria-current', 'location'); else j.removeAttribute('aria-current');
-    });
-  }
-  window.addEventListener('scroll', updateChain, { passive: true });
-  window.addEventListener('resize', updateChain);
-  updateChain();
-</script>
+<dialog id="ballbot-dialog" aria-label="Ball-bot demo video">
+  <video controls playsinline preload="none" width="720" height="1280" poster="./assets/ballbot-poster.webp"><source src="./assets/ballbot.mp4" type="video/mp4"></video>
+  <form method="dialog"><button class="btn" type="submit">Close</button></form>
+</dialog>
+<script src="./site.js"></script>
 </body>
 </html>

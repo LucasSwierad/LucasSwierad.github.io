@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="'IBM Plex Mono', Consolas, Menlo, monospace">
+  <title>Schematic: distilling SAM image features into a LiDAR backbone</title>
+  <defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#4fa8d8" stroke-opacity=".08"/></pattern><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker></defs>
+  <rect width="960" height="540" fill="#0f2740"/><rect width="960" height="540" fill="url(#grid)"/>
+  <g text-anchor="middle" font-size="28" fill="#eaf2f8">
+    <g fill="#0b1e33" stroke="#8fd4f5" stroke-width="4">
+      <rect x="50" y="80" width="230" height="110"/><rect x="365" y="80" width="230" height="110"/>
+      <rect x="365" y="310" width="230" height="110"/><rect x="50" y="310" width="230" height="110"/>
+    </g>
+    <text x="165" y="145">IMAGE</text><text x="480" y="130">SAM 2 / 3</text><text x="480" y="164" font-size="22" fill="#7f9db3">FROZEN</text>
+    <text x="165" y="375">LiDAR</text><text x="480" y="375">PTv3</text>
+    <g fill="none" stroke="#ff8a3d" stroke-width="4">
+      <path d="M280 135H361" marker-end="url(#a)"/><path d="M280 365H361" marker-end="url(#a)"/>
+      <path d="M480 190V306" marker-end="url(#a)" stroke-dasharray="12 9"/><path d="M595 365H676" marker-end="url(#a)"/>
+    </g>
+    <text x="500" y="258" text-anchor="start" font-size="26" fill="#ff8a3d">DISTILL</text>
+  </g>
+  <g fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 17">
+    <path d="M696 420Q800 385 920 415M690 444Q800 410 926 438" stroke="#4fa8d8"/>
+    <path d="M720 372V300M737 372V300M754 372V300" stroke="#8fd4f5"/>
+    <path d="M815 376H900M815 359H900M832 342H885" stroke="#ff8a3d"/>
+  </g>
+  <text x="40" y="516" font-size="22" letter-spacing="3" fill="#7f9db3">LiDAR SEGMENTATION · SCHEMATIC</text>
+</svg>
