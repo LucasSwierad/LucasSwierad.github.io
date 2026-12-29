@@ -50,7 +50,7 @@
     name: $('h3', c).textContent, r: +c.dataset.r || 175, color: c.style.getPropertyValue('--c'),
     groups: $$(':scope>ul>li', c).map(g => ({
       name: $('h4', g).textContent,
-      leaves: $$('li', g).map(l => ({ name: l.textContent, at: l.dataset.in ? l.dataset.in.split('|') : [] }))
+      leaves: $$('li', g).map(l => ({ name: l.textContent, at: l.dataset.in ? l.dataset.in.split('|') : [], note: l.dataset.note }))
     }))
   }));
   const C = 760, R2 = 395, R3 = 540, GAP = .75, CGAP = .7;
@@ -81,6 +81,7 @@
     ['pointerenter', 'focus', 'click'].forEach(t => node.addEventListener(t, () => select(nodes, words)));
     ['pointerleave', 'blur'].forEach(t => node.addEventListener(t, () => select(null)));
   };
+  const words = l => l.note || (l.at.length ? `used in ${l.at.join(', ')}` : 'from coursework and other work');
   const links = el('g', {}, map), nodes = el('g', {}, map), pills = el('g', {}, map);
   let u = -units * .25;
   cats.forEach(c => {
@@ -99,11 +100,11 @@
       g.leaves.forEach((l, i) => {
         const a = (u + GAP / 2 + i + .5) * step, [x, y] = P(a, R3), often = l.at.length > 1;
         const ll = el('path', { d: curve(ga, R2 + 9, a, R3), stroke: c.color, 'stroke-width': 2.5, 'stroke-opacity': .42, fill: 'none', class: 'link' }, links);
-        const n = el('g', { class: 'leaf' + (often ? ' often' : ''), tabindex: 0, role: 'img', 'aria-label': `${l.name}. ${l.at.length ? 'Used in ' + l.at.join(', ') : 'Coursework and other work'}` }, nodes);
+        const n = el('g', { class: 'leaf' + (often ? ' often' : ''), tabindex: 0, role: 'img', 'aria-label': `${l.name}. ${words(l)}` }, nodes);
         el('circle', { cx: x, cy: y, r: 8 + Math.min(l.at.length, 4) * 2.2, fill: c.color, 'fill-opacity': l.at.length ? 1 : .6 }, n);
         el('text', { ...spoke(a, R3 + 26, true), 'font-size': 20 }, n, l.name);
         all.push(ll, n);
-        bind(n, [trunk, gl, gg, ll, n], [l.name, l.at.length ? `: used in ${l.at.join(', ')}.` : ': from coursework and other work.']);
+        bind(n, [trunk, gl, gg, ll, n], [l.name, `: ${words(l)}.`]);
       });
       u += g.leaves.length + GAP;
     });
